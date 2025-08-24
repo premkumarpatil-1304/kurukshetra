@@ -29,13 +29,14 @@ app.add_middleware(
 )
 
 # MongoDB connection
-MONGODB_URL = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
-DB_NAME = os.getenv("MONGODB_NAME", "civic_innovation_simple")
+MONGODB_URL = os.getenv("MONGODB_URL")
+DB_NAME = os.getenv("MONGODB_NAME")
+
 
 # Security settings
-SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key-here")
+SECRET_KEY = os.getenv("SECRET_KEY")
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", 30))
 
 # Password hashing
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
@@ -46,6 +47,7 @@ mongo_client = None
 db = None
 
 class IdeaCategory(str, Enum):
+    
     WASTE = "waste"
     POTHOLES = "potholes"  
     HEALTH = "health"
